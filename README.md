@@ -57,7 +57,7 @@ expense-tracker/
 
 | Method | Endpoint | Description |
 | --- | --- | --- |
-| GET | `/api/health` | Check the server is running |
+| GET | `/api/health` | Check the server and MongoDB connection (`database.connected`) |
 | GET | `/api/categories` | List of allowed categories |
 | GET | `/api/expenses?category=Food&month=2026-12` | List expenses (filters optional) |
 | GET | `/api/expenses/summary` | Total and total per category (same filters) |
@@ -72,7 +72,7 @@ Example request body:
 { "title": "Lunch", "amount": 150, "category": "Food", "date": "2026-12-20", "note": "with team" }
 ```
 
-Errors come back as JSON, for example `400 { "message": "Validation failed", "errors": ["Amount must be greater than 0"] }`.
+Errors come back as JSON, for example `400 { "message": "Validation failed", "errors": ["Amount must be greater than 0"] }`. Database-dependent requests return `503 { "message": "Database is not available, please try again later" }` when MongoDB cannot be reached.
 
 ## Setup and installation
 

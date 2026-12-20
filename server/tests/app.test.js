@@ -1,13 +1,33 @@
 const request = require("supertest");
 const app = require("../src/app");
 const { buildFilter } = require("../src/controllers/expenseController");
+const mongoose = require("mongoose");
 
 // These tests cover routes and checks that answer before touching the database.
 describe("API basics", () => {
-  test("GET /api/health returns ok", async () => {
+  test("GET /api/health reports database connectivity", async () => {
+    const initialReadyState = mongoose.connection.readyState;
+    mongoose.connection.readyState = 1;
+    let res;
+    try {
+      res = await request(app).get("/api/health");
+    } finally {
+      mongoose.connection.readyState = initialReadyState;
+    }
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ status: "ok", database: { connected: true } });
+  });
+
+  test("GET /api/health reports when the database is disconnected", async () => {
     const res = await request(app).get("/api/health");
     expect(res.status).toBe(200);
-    expect(res.body).toEqual({ status: "ok" });
+    expect(res.body).toEqual({ status: "ok", database: { connected: false } });
+  });
+
+  test("database-dependent requests return 503 when MongoDB is unavailable", async () => {
+    const res = await request(app).get("/api/expenses");
+    expect(res.status).toBe(503);
+    expect(res.body).toEqual({ message: "Database is not available, please try again later" });
   });
 
   test("GET /api/categories returns the category list", async () => {

@@ -13,6 +13,7 @@ function validate(values) {
   const amount = Number(values.amount);
   if (values.amount === "") errors.amount = "Please enter an amount";
   else if (Number.isNaN(amount) || amount <= 0) errors.amount = "Amount must be more than 0";
+  else if (Math.round(amount * 100) / 100 !== amount) errors.amount = "Amount can have at most 2 decimal places";
 
   if (!values.category) errors.category = "Please choose a category";
   if (!values.date) errors.date = "Please choose a date";

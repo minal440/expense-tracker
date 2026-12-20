@@ -22,6 +22,13 @@ describe("Expense model validation", () => {
     expect(errorsFor({ ...valid, amount: -20 })).toContain("amount");
   });
 
+  test("rejects amounts with more than 2 decimal places", () => {
+    const err = new Expense({ ...valid, amount: 10.555 }).validateSync();
+
+    expect(err.errors.amount.message).toBe("Amount can have at most 2 decimal places");
+    expect(errorsFor({ ...valid, amount: 10.55 })).toEqual([]);
+  });
+
   test("rejects a category that is not in the list", () => {
     expect(errorsFor({ ...valid, category: "Pets" })).toContain("category");
   });

@@ -17,6 +17,10 @@ const expenseSchema = new mongoose.Schema(
       required: [true, "Amount is required"],
       min: [0.01, "Amount must be greater than 0"],
       max: [10000000, "Amount is too large"],
+      validate: {
+        validator: (amount) => Math.round(amount * 100) / 100 === amount,
+        message: "Amount can have at most 2 decimal places",
+      },
     },
     category: {
       type: String,
@@ -34,7 +38,7 @@ const expenseSchema = new mongoose.Schema(
       default: "",
     },
   },
-  { timestamps: true } // adds createdAt and updatedAt automatically
+  { timestamps: true, bufferCommands: false } // adds timestamps and fails fast when disconnected
 );
 
 const Expense = mongoose.model("Expense", expenseSchema);
