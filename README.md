@@ -38,7 +38,7 @@ MongoDB (database: expense_tracker, collection: expenses)
 expense-tracker/
 ├── server/
 │   ├── src/
-│   │   ├── server.js              starts the app and connects to MongoDB
+│   │   ├── server.js              starts the app and retries MongoDB connections
 │   │   ├── app.js                 Express app, routes and error handling
 │   │   ├── config/db.js           MongoDB connection
 │   │   ├── models/Expense.js      schema and validation rules
@@ -114,6 +114,8 @@ npm run dev        # app on http://localhost:5173
 ```
 
 Open http://localhost:5173 in your browser.
+
+The API starts even if MongoDB is unavailable. It retries the connection in the background every five seconds; `/api/health` remains reachable and reports `database.connected: false` until MongoDB reconnects.
 
 ## Testing
 
