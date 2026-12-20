@@ -2,6 +2,10 @@ export default function Filters({ categories, filters, onChange }) {
   return (
     <div className="filters">
       <label>
+        Search
+        <input type="search" value={filters.search} onChange={(e) => onChange({ ...filters, search: e.target.value })} />
+      </label>
+      <label>
         Category
         <select value={filters.category} onChange={(e) => onChange({ ...filters, category: e.target.value })}>
           <option value="">All</option>
@@ -14,8 +18,8 @@ export default function Filters({ categories, filters, onChange }) {
         Month
         <input type="month" value={filters.month} onChange={(e) => onChange({ ...filters, month: e.target.value })} />
       </label>
-      {(filters.category || filters.month) && (
-        <button className="link" onClick={() => onChange({ category: "", month: "" })}>Clear filters</button>
+      {(filters.category || filters.month || filters.search) && (
+        <button className="link" onClick={() => onChange({ category: "", month: "", search: "" })}>Clear filters</button>
       )}
     </div>
   );

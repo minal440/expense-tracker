@@ -9,7 +9,7 @@ export default function App() {
   const [categories, setCategories] = useState([]);
   const [expenses, setExpenses] = useState([]);
   const [summary, setSummary] = useState(null);
-  const [filters, setFilters] = useState({ category: "", month: "" });
+  const [filters, setFilters] = useState({ category: "", month: "", search: "" });
   const [editing, setEditing] = useState(null);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState(null); // { type: "error" | "success", text }

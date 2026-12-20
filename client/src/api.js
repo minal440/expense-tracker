@@ -23,6 +23,7 @@ function toQuery(filters) {
   const params = new URLSearchParams();
   if (filters.category) params.set("category", filters.category);
   if (filters.month) params.set("month", filters.month);
+  if (filters.search) params.set("search", filters.search);
   const q = params.toString();
   return q ? "?" + q : "";
 }

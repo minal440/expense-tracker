@@ -53,4 +53,11 @@ describe("buildFilter", () => {
   test("rejects an unknown category", () => {
     expect(() => buildFilter({ category: "Pets" })).toThrow("Unknown category");
   });
+
+  test("matches title search case-insensitively and escapes regex characters", () => {
+    expect(buildFilter({ search: "(Lunch)*" }).title).toEqual({
+      $regex: "\\(Lunch\\)\\*",
+      $options: "i",
+    });
+  });
 });

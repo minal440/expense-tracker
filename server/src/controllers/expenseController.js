@@ -11,9 +11,17 @@ function pickAllowed(body) {
   return data;
 }
 
+function escapeRegex(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 // Builds the MongoDB filter from ?category=Food&month=2026-12
 function buildFilter(query) {
   const filter = {};
+
+  if (query.search) {
+    filter.title = { $regex: escapeRegex(query.search), $options: "i" };
+  }
 
   if (query.category) {
     if (!CATEGORIES.includes(query.category)) {
